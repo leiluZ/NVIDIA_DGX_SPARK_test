@@ -1,0 +1,35 @@
+root@gb10nv:~# docker images -a
+                                                                                                                                          i Info →   U  In Use
+IMAGE                                                                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+1panel/openclaw:2026.3.13                                                c9c986d10b88       3.16GB             0B    U
+ghcr.io/aeon-7/vllm-aeon-ultimate-dflash:qwen36-v4                       75bd9a38be52       35.9GB             0B
+ghcr.io/open-webui/open-webui:main                                       82b6dc99a8c8        4.2GB             0B    U
+ghcr.io/openclaw/openclaw:latest                                         c69811c841e0       1.11GB             0B
+ghcr.nju.edu.cn/openclaw/openclaw:latest                                 c69811c841e0       1.11GB             0B
+hellohal2064/vllm-qwen3.5-gb10:latest                                    534e6a9333e9       26.4GB             0B    U
+hermes-agent-webui:v0.4                                                  7d1a1d2b4d3a       3.73GB             0B
+linuxserver/duplicati:2.2.0                                              92c2b07935a6        486MB             0B    U
+lmcache/vllm-openai:latest-nightly                                       c0c09519755f       25.9GB             0B
+lmcache/vllm-openai:v0.4.2                                               b01e76f9f0e9       20.6GB             0B
+lmxxf/vllm-deepseek-v4-dgx-spark:latest                                  47c822f7f355       19.2GB             0B    U
+m.daocloud.io/ghcr.io/huggingface/text-embeddings-inference:121-latest   8755733f7851       4.88GB             0B
+nvcr.io/nvidia/tensorrt-llm/release:1.3.0rc7                             91af250362f4       34.1GB             0B
+nvcr.io/nvidia/vllm:26.02-py3                                            1f992bc7f8cc       14.7GB             0B
+nvcr.io/nvidia/vllm:26.04-py3-ray                                        f6d926c9dcdf       19.4GB             0B
+vllm-node-tf5:latest                                                     e8a6c5d0566f       22.1GB             0B
+vllm-node:latest                                                         1990d2cbec49       25.4GB             0B
+vllm-node:transformers_upgraded                                          8fb723e47639       25.6GB             0B
+vllm/vllm-openai:gb10-0.18.3                                             d1c8d81f767a       18.2GB             0B
+vllm/vllm-openai:gb10-0.19.2rc1.dev4                                     a0e3c2c8493e         18GB             0B
+vllm/vllm-openai:gb10-0.19.2rc1.dev86                                    506671fc199a       17.9GB             0B
+vllm/vllm-openai:gb10-0.20-dflash2                                       75bd9a38be52       35.9GB             0B
+vllm/vllm-openai:gb10-0.20.2-dev218                                      daa0a3a4c40d         19GB             0B    U
+vllm/vllm-openai:gb10-0.20.x                                             178d422fc2a2       18.5GB             0B
+vllm/vllm-openai:gb10-0.21.1rc1.dev292                                   c77c1d97b529       19.2GB             0B
+vllm/vllm-openai:gb10-dsv4-final                                         7499e572adbd       18.9GB             0B
+vllm/vllm-openai:gb10-qwen36-dflash                                      75bd9a38be52       35.9GB             0B
+vllm/vllm-openai:gemma4-cu130                                            9afe08ebfa30       21.9GB             0B
+vllm/vllm-openai:nightly                                                 39e738956aef       21.5GB             0B    U
+vllm/vllm-openai:nightly-0307                                            39e738956aef       21.5GB             0B    U
+vllm/vllm-openai:v0.17.1                                                 aec43437a777       20.7GB             0B
+vllm/vllm-openai:v0.17.1-cu130                                           dafdafe7949e       20.3GB             0B

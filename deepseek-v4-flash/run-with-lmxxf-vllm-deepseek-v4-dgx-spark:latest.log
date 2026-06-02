@@ -1,0 +1,309 @@
+
+root@gb10nv:~# sh -x run-deepseek-v4-cluster-lmxxf.sh
++ MODEL_PATH=/workspace/GenAI/DeepSeek-V4-Flash
++ IMAGE=lmxxf/vllm-deepseek-v4-dgx-spark
++ VLLM_SPARK_EXTRA_DOCKER_ARGS=-v /GenAI:/workspace/GenAI ./spark-vllm-docker/launch-cluster.sh -t lmxxf/vllm-deepseek-v4-dgx-spark exec vllm serve /workspace/GenAI/DeepSeek-V4-Flash --host 0.0.0.0 --port 8000 --tensor-parallel-size 2 --distributed-executor-backend ray --kv-cache-dtype fp8 --gpu-memory-utilization 0.85 --max-model-len 8192 --enforce-eager
+Loading configuration from .env file...
+Loaded .env variables: DOTENV_CLUSTER_NODES DOTENV_ETH_IF DOTENV_IB_IF DOTENV_LOCAL_IP
+Head Node: 169.254.9.53
+Worker Nodes: 169.254.43.4
+Container Name: vllm_node
+Image Name: lmxxf/vllm-deepseek-v4-dgx-spark
+Action: exec
+Checking SSH connectivity to worker nodes...
+  SSH to 169.254.43.4: OK
+Starting Head Node on 169.254.9.53...
+02b34bfc575869782e368c52c3d556a81f708b2e13e9c8d4faf34e9bfee81365
+Starting Worker Node on 169.254.43.4...
+7e119412474620ed9c14d29552551d38861d82c6e942f05b252829b8a028449b
+Starting Ray HEAD node on 169.254.9.53...
+Starting Ray WORKER node on 169.254.43.4...
+Waiting for cluster to be ready...
+Cluster head is responsive.
+Executing command: vllm serve /workspace/GenAI/DeepSeek-V4-Flash --host 0.0.0.0 --port 8000 --tensor-parallel-size 2 --distributed-executor-backend ray --kv-cache-dtype fp8 --gpu-memory-utilization 0.85 --max-model-len 8192 --enforce-eager
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:299]
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:299]        █     █     █▄   ▄█
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:299]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev1+g7a34ed538.d20260510
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:299]   █▄█▀ █     █     █     █  model   /workspace/GenAI/DeepSeek-V4-Flash
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:299]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:299]
+(APIServer pid=547) INFO 06-02 02:40:11 [utils.py:233] non-default args: {'model_tag': '/workspace/GenAI/DeepSeek-V4-Flash', 'host': '0.0.0.0', 'model': '/workspace/GenAI/DeepSeek-V4-Flash', 'max_model_len': 8192, 'enforce_eager': True, 'distributed_executor_backend': 'ray', 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.85, 'kv_cache_dtype': 'fp8'}
+(APIServer pid=547) WARNING 06-02 02:40:11 [envs.py:1859] Unknown vLLM environment variable detected: VLLM_BASE_DIR
+(APIServer pid=547) INFO 06-02 02:40:11 [config.py:782] Detected quantization_config.scale_fmt=ue8m0; enabling UE8M0 for DeepGEMM.
+(APIServer pid=547) INFO 06-02 02:40:17 [nixl_utils.py:20] Setting UCX_RCACHE_MAX_UNRELEASED to '1024' to avoid a rare memory leak in UCX when using NIXL.
+(APIServer pid=547) WARNING 06-02 02:40:17 [nixl_utils.py:34] NIXL is not available
+(APIServer pid=547) WARNING 06-02 02:40:17 [nixl_utils.py:44] NIXL agent config is not available
+(APIServer pid=547) INFO 06-02 02:40:17 [model.py:563] Resolved architecture: DeepseekV4ForCausalLM
+(APIServer pid=547) INFO 06-02 02:40:17 [model.py:581] Defaulting to tokenizer_mode='deepseek_v4' for DeepseekV4ForCausalLM
+(APIServer pid=547) INFO 06-02 02:40:17 [model.py:1692] Using max model len 8192
+(APIServer pid=547) INFO 06-02 02:40:17 [cache.py:261] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=547) WARNING 06-02 02:40:17 [vllm.py:831] Async scheduling will be disabled because it is not supported with the `ray` distributed executor backend.
+(APIServer pid=547) INFO 06-02 02:40:17 [vllm.py:840] Asynchronous scheduling is disabled.
+(APIServer pid=547) WARNING 06-02 02:40:17 [vllm.py:896] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(APIServer pid=547) WARNING 06-02 02:40:17 [vllm.py:914] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=547) INFO 06-02 02:40:17 [kernel.py:205] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'])
+(APIServer pid=547) INFO 06-02 02:40:17 [vllm.py:1089] Cudagraph is disabled under eager mode
+(APIServer pid=547) INFO 06-02 02:40:17 [compilation.py:303] Enabled custom fusions: norm_quant, act_quant
+WARNING 06-02 02:40:21 [nixl_utils.py:34] NIXL is not available
+WARNING 06-02 02:40:21 [nixl_utils.py:44] NIXL agent config is not available
+(EngineCore pid=648) INFO 06-02 02:40:21 [core.py:109] Initializing a V1 LLM engine (v0.1.dev1+g7a34ed538.d20260510) with config: model='/workspace/GenAI/DeepSeek-V4-Flash', speculative_config=None, tokenizer='/workspace/GenAI/DeepSeek-V4-Flash', skip_tokenizer_init=False, tokenizer_mode=deepseek_v4, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=deepseek_v4_fp8, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=fp8, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/workspace/GenAI/DeepSeek-V4-Flash, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, moe_backend='auto')
+(EngineCore pid=648) WARNING 06-02 02:40:21 [ray_utils.py:556] Tensor parallel size (2) exceeds available GPUs (1). This may result in Ray placement group allocation failures. Consider reducing tensor_parallel_size to 1 or less, or ensure your Ray cluster has 2 GPUs available.
+(EngineCore pid=648) 2026-06-02 02:40:21,286    INFO worker.py:1814 -- Connecting to existing Ray cluster at address: 169.254.9.53:29501...
+(EngineCore pid=648) 2026-06-02 02:40:21,291    INFO worker.py:2012 -- Connected to Ray cluster.
+(EngineCore pid=648) /usr/local/lib/python3.12/dist-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+(EngineCore pid=648)   warnings.warn(
+(EngineCore pid=648) INFO 06-02 02:40:21 [ray_utils.py:621] No current placement group found. Creating a new placement group.
+(EngineCore pid=648) WARNING 06-02 02:40:21 [ray_utils.py:316] tensor_parallel_size=2 is bigger than a reserved number of GPUs (1 GPUs) in a node 3a60405488592a6f92be1515b74543f7c83520f3311c8017764813a7. Tensor parallel workers can be spread out to 2+ nodes which can degrade the performance unless you have fast interconnect across nodes, like Infiniband. To resolve this issue, make sure you have more than 2 GPUs available at each node.
+(EngineCore pid=648) WARNING 06-02 02:40:21 [ray_utils.py:316] tensor_parallel_size=2 is bigger than a reserved number of GPUs (1 GPUs) in a node 1efb1cab0fb9bad2565831b9597e7645174820593f869b908bf6e51e. Tensor parallel workers can be spread out to 2+ nodes which can degrade the performance unless you have fast interconnect across nodes, like Infiniband. To resolve this issue, make sure you have more than 2 GPUs available at each node.
+(EngineCore pid=648) INFO 06-02 02:40:27 [ray_env.py:100] Env var prefixes to copy: ['HF_', 'HUGGING_FACE_', 'LMCACHE_', 'NCCL_', 'UCX_', 'VLLM_']
+(EngineCore pid=648) INFO 06-02 02:40:27 [ray_env.py:101] Copying the following environment variables to workers: ['LD_LIBRARY_PATH', 'MAX_JOBS', 'NCCL_IB_DISABLE', 'NCCL_IB_HCA', 'NCCL_IGNORE_CPU_AFFINITY', 'NCCL_SOCKET_IFNAME', 'UCX_NET_DEVICES', 'UCX_RCACHE_MAX_UNRELEASED', 'VLLM_BASE_DIR', 'VLLM_USE_DEEP_GEMM_E8M0', 'VLLM_WORKER_MULTIPROC_METHOD']
+(EngineCore pid=648) INFO 06-02 02:40:27 [ray_env.py:111] To exclude env vars from copying, add them to /root/.config/vllm/ray_non_carry_over_env_vars.json
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:27 [system_utils.py:38] Overwriting environment variable LD_LIBRARY_PATH from '/usr/local/lib/python3.12/dist-packages/cv2/../../lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64' to '/usr/local/lib/python3.12/dist-packages/cv2/../../lib64:/usr/local/lib/python3.12/dist-packages/cv2/../../lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64'
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:28 [nixl_utils.py:34] NIXL is not available
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:28 [nixl_utils.py:44] NIXL agent config is not available
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:28 [worker_base.py:292] Missing `shared_worker_lock` argument from executor. This argument is needed for mm_processor_cache_type='shm'.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) [W602 02:40:30.215707712 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:30 [parallel_state.py:1402] world_size=2 rank=1 local_rank=0 distributed_init_method=tcp://169.254.9.53:35011 backend=nccl
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:32 [pynccl.py:111] vLLM is using nccl==2.29.7
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:27 [system_utils.py:38] Overwriting environment variable LD_LIBRARY_PATH from '/usr/local/lib/python3.12/dist-packages/cv2/../../lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64' to '/usr/local/lib/python3.12/dist-packages/cv2/../../lib64:/usr/local/lib/python3.12/dist-packages/cv2/../../lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64'
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:33 [symm_mem.py:66] SymmMemCommunicator: Device capability 12.1 not supported, communicator is not available.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:33 [custom_all_reduce.py:91] Custom allreduce is disabled because this process group spans across nodes.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:29 [nixl_utils.py:34] NIXL is not available
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:29 [nixl_utils.py:44] NIXL agent config is not available
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:30 [worker_base.py:292] Missing `shared_worker_lock` argument from executor. This argument is needed for mm_processor_cache_type='shm'.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [parallel_state.py:1715] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [gpu_model_runner.py:4777] Starting to load model /workspace/GenAI/DeepSeek-V4-Flash...
+(EngineCore pid=648) (RayWorkerWrapper pid=849) [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [deepseek_v4.py:171] DeepSeek V4 expert_dtype resolved to 'fp4'
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [__init__.py:389] Selected TritonFp8BlockScaledMMKernel for Fp8LinearMethod
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:34 [sparse_mla_env.py:81] Keeping vLLM compile and CUDA graphs enabled for the DeepSeek V4 Triton sparse MLA path because VLLM_TRITON_MLA_SPARSE_ALLOW_CUDAGRAPH=1 or speculative decoding is not configured. This is an experimental performance mode.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [deepseek_v4_attention.py:783] Using DeepSeek's fp8_ds_mla KV cache format. To use standard fp8 kv-cache format, please set `--attention-backend FLASHINFER_MLA_SPARSE`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:34 [mxfp4.py:495] Using 'MARLIN' Mxfp4 MoE backend.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [deepseek_v4_attention.py:1571] Using FP8 indexer cache for Lighening Indexer.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:37 [weight_utils.py:904] Filesystem type for checkpoints: EXT4. Checkpoint size: 148.66 GiB. Available RAM: 40.40 GiB.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:37 [weight_utils.py:934] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre) and the checkpoint size (148.66 GiB) exceeds 90% of available RAM (40.40 GiB).
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:30 [parallel_state.py:1402] world_size=2 rank=0 local_rank=0 distributed_init_method=tcp://169.254.9.53:35011 backend=nccl
+Loading safetensors checkpoint shards:   0% Completed | 0/46 [00:00<?, ?it/s]
+(EngineCore pid=648) (RayWorkerWrapper pid=849) [W602 02:40:30.410478469 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+Loading safetensors checkpoint shards:   2% Completed | 1/46 [00:03<02:28,  3.30s/it]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading safetensors checkpoint shards:   4% Completed | 2/46 [00:06<02:21,  3.22s/it]
+Loading safetensors checkpoint shards:   7% Completed | 3/46 [00:09<02:18,  3.22s/it]
+Loading safetensors checkpoint shards:   9% Completed | 4/46 [00:12<02:14,  3.19s/it]
+Loading safetensors checkpoint shards:  11% Completed | 5/46 [00:16<02:10,  3.19s/it]
+Loading safetensors checkpoint shards:  13% Completed | 6/46 [00:19<02:13,  3.34s/it]
+Loading safetensors checkpoint shards:  15% Completed | 7/46 [00:23<02:15,  3.46s/it]
+Loading safetensors checkpoint shards:  17% Completed | 8/46 [00:26<02:12,  3.50s/it]
+Loading safetensors checkpoint shards:  20% Completed | 9/46 [00:30<02:09,  3.51s/it]
+Loading safetensors checkpoint shards:  22% Completed | 10/46 [00:33<02:04,  3.46s/it]
+Loading safetensors checkpoint shards:  24% Completed | 11/46 [00:36<01:55,  3.30s/it]
+Loading safetensors checkpoint shards:  26% Completed | 12/46 [00:39<01:50,  3.25s/it]
+Loading safetensors checkpoint shards:  28% Completed | 13/46 [00:42<01:44,  3.16s/it]
+Loading safetensors checkpoint shards:  30% Completed | 14/46 [00:45<01:40,  3.15s/it]
+Loading safetensors checkpoint shards:  33% Completed | 15/46 [00:49<01:41,  3.28s/it]
+Loading safetensors checkpoint shards:  35% Completed | 16/46 [00:53<01:42,  3.42s/it]
+Loading safetensors checkpoint shards:  37% Completed | 17/46 [00:56<01:36,  3.33s/it]
+Loading safetensors checkpoint shards:  39% Completed | 18/46 [00:59<01:31,  3.28s/it]
+Loading safetensors checkpoint shards:  41% Completed | 19/46 [01:02<01:26,  3.21s/it]
+Loading safetensors checkpoint shards:  43% Completed | 20/46 [01:05<01:23,  3.20s/it]
+Loading safetensors checkpoint shards:  46% Completed | 21/46 [01:09<01:20,  3.20s/it]
+Loading safetensors checkpoint shards:  48% Completed | 22/46 [01:12<01:21,  3.40s/it]
+Loading safetensors checkpoint shards:  50% Completed | 23/46 [01:16<01:19,  3.44s/it]
+Loading safetensors checkpoint shards:  52% Completed | 24/46 [01:19<01:13,  3.36s/it]
+Loading safetensors checkpoint shards:  54% Completed | 25/46 [01:22<01:09,  3.30s/it]
+Loading safetensors checkpoint shards:  57% Completed | 26/46 [01:26<01:06,  3.31s/it]
+Loading safetensors checkpoint shards:  59% Completed | 27/46 [01:29<01:01,  3.26s/it]
+Loading safetensors checkpoint shards:  61% Completed | 28/46 [01:32<00:58,  3.24s/it]
+Loading safetensors checkpoint shards:  63% Completed | 29/46 [01:35<00:54,  3.18s/it]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:42:15 [default_loader.py:384] Loading weights took 97.70 seconds
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:33 [symm_mem.py:66] SymmMemCommunicator: Device capability 12.1 not supported, communicator is not available.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:40:33 [custom_all_reduce.py:91] Custom allreduce is disabled because this process group spans across nodes.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:34 [parallel_state.py:1715] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1, EPLB rank N/A
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:34 [deepseek_v4.py:171] DeepSeek V4 expert_dtype resolved to 'fp4'
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:40:34 [sparse_mla_env.py:81] Keeping vLLM compile and CUDA graphs enabled for the DeepSeek V4 Triton sparse MLA path because VLLM_TRITON_MLA_SPARSE_ALLOW_CUDAGRAPH=1 or speculative decoding is not configured. This is an experimental performance mode.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:34 [deepseek_v4_attention.py:783] Using DeepSeek's fp8_ds_mla KV cache format. To use standard fp8 kv-cache format, please set `--attention-backend FLASHINFER_MLA_SPARSE`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:34 [mxfp4.py:495] Using 'MARLIN' Mxfp4 MoE backend.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:40:34 [deepseek_v4_attention.py:1571] Using FP8 indexer cache for Lighening Indexer.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:37 [weight_utils.py:904] Filesystem type for checkpoints: EXT4. Checkpoint size: 148.66 GiB. Available RAM: 38.33 GiB.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:40:37 [weight_utils.py:934] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre) and the checkpoint size (148.66 GiB) exceeds 90% of available RAM (38.33 GiB).
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:42:16 [mxfp4.py:1263] Using MoEPrepareAndFinalizeNoDPEPModular
+Loading safetensors checkpoint shards:  65% Completed | 30/46 [01:38<00:50,  3.17s/it]
+Loading safetensors checkpoint shards:  67% Completed | 31/46 [01:42<00:52,  3.47s/it]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:42:21 [gpu_model_runner.py:4879] Model loading took 73.85 GiB memory and 104.458451 seconds
+Loading safetensors checkpoint shards:  70% Completed | 32/46 [01:46<00:48,  3.45s/it]
+Loading safetensors checkpoint shards:  72% Completed | 33/46 [01:49<00:44,  3.40s/it]
+Loading safetensors checkpoint shards:  74% Completed | 34/46 [01:53<00:41,  3.48s/it]
+Loading safetensors checkpoint shards:  76% Completed | 35/46 [01:56<00:37,  3.45s/it]
+Loading safetensors checkpoint shards:  78% Completed | 36/46 [02:00<00:35,  3.51s/it]
+Loading safetensors checkpoint shards:  80% Completed | 37/46 [02:03<00:32,  3.61s/it]
+Loading safetensors checkpoint shards:  83% Completed | 38/46 [02:07<00:29,  3.69s/it]
+Loading safetensors checkpoint shards:  85% Completed | 39/46 [02:11<00:25,  3.67s/it]
+Loading safetensors checkpoint shards:  87% Completed | 40/46 [02:15<00:21,  3.63s/it]
+Loading safetensors checkpoint shards:  89% Completed | 41/46 [02:18<00:18,  3.65s/it]
+Loading safetensors checkpoint shards:  91% Completed | 42/46 [02:22<00:14,  3.68s/it]
+Loading safetensors checkpoint shards:  93% Completed | 43/46 [02:26<00:10,  3.64s/it]
+Loading safetensors checkpoint shards:  96% Completed | 44/46 [02:29<00:07,  3.56s/it]
+Loading safetensors checkpoint shards:  98% Completed | 45/46 [02:29<00:02,  2.60s/it]
+Loading safetensors checkpoint shards: 100% Completed | 46/46 [02:30<00:00,  1.99s/it]
+Loading safetensors checkpoint shards: 100% Completed | 46/46 [02:30<00:00,  3.27s/it]
+(EngineCore pid=648) (RayWorkerWrapper pid=849)
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:43:08 [default_loader.py:384] Loading weights took 150.41 seconds
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:43:09 [mxfp4.py:1263] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:43:19 [gpu_model_runner.py:4879] Model loading took 73.85 GiB memory and 157.716085 seconds
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:43:19 [interface.py:489] Setting kv cache block size to 256 for DEEPSEEK_SPARSE_SWA backend.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:43:24  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:43:19 [interface.py:489] Setting kv cache block size to 256 for DEEPSEEK_SPARSE_SWA backend.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:43:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:43:27 [fp8_utils.py:812] Using default W8A8 Block FP8 kernel config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/utils/configs/N=1536,K=4096,device_name=NVIDIA_GB10,dtype=fp8_w8a8,block_shape=[128,128].json
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:43:28 [fp8_utils.py:812] Using default W8A8 Block FP8 kernel config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/utils/configs/N=16384,K=1024,device_name=NVIDIA_GB10,dtype=fp8_w8a8,block_shape=[128,128].json
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:43:28 [fp8_utils.py:812] Using default W8A8 Block FP8 kernel config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/utils/configs/N=4096,K=4096,device_name=NVIDIA_GB10,dtype=fp8_w8a8,block_shape=[128,128].json
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:43:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:43:31  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_post_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:43:31 [fp8_utils.py:812] Using default W8A8 Block FP8 kernel config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/utils/configs/N=4096,K=1024,device_name=NVIDIA_GB10,dtype=fp8_w8a8,block_shape=[128,128].json [repeated 5x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:31  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_post_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) WARNING 06-02 02:43:43 [fp8_utils.py:812] Using default W8A8 Block FP8 kernel config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/utils/configs/N=8192,K=1024,device_name=NVIDIA_GB10,dtype=fp8_w8a8,block_shape=[128,128].json [repeated 3x across cluster]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) /usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4)   warnings.warn(
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) [rank1]:W0602 02:43:44.342000 249 torch/_inductor/utils.py:1731] [2/0] Not enough SMs to use max_autotune_gemm mode
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) INFO 06-02 02:43:49 [gpu_worker.py:440] Available KV cache memory: 26.39 GiB
+(EngineCore pid=648) (RayWorkerWrapper pid=849) WARNING 06-02 02:43:43 [fp8_utils.py:812] Using default W8A8 Block FP8 kernel config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/quantization/utils/configs/N=8192,K=1024,device_name=NVIDIA_GB10,dtype=fp8_w8a8,block_shape=[128,128].json
+(EngineCore pid=648) INFO 06-02 02:43:49 [kv_cache_utils.py:1713] GPU KV cache size: 21,548 tokens
+(EngineCore pid=648) INFO 06-02 02:43:49 [kv_cache_utils.py:1718] Maximum concurrency for 8,192 tokens per request: 34.10x
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:52,402 - INFO - autotuner.py:615 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=648) (RayWorkerWrapper pid=849) /usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+(EngineCore pid=648) (RayWorkerWrapper pid=849)   warnings.warn(
+(EngineCore pid=648) (RayWorkerWrapper pid=849) [rank0]:W0602 02:43:44.321000 849 torch/_inductor/utils.py:1731] [2/0] Not enough SMs to use max_autotune_gemm mode
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:52,831 - INFO - autotuner.py:634 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:43:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None`
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:43:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) INFO 06-02 02:43:49 [gpu_worker.py:440] Available KV cache memory: 28.38 GiB
+(EngineCore pid=648) INFO 06-02 02:43:57 [core.py:306] init engine (profile, create kv cache, warmup model) took 38.10 s
+(EngineCore pid=648) INFO 06-02 02:44:05 [vllm.py:840] Asynchronous scheduling is disabled.
+(EngineCore pid=648) WARNING 06-02 02:44:05 [vllm.py:896] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=648) WARNING 06-02 02:44:05 [vllm.py:914] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=648) INFO 06-02 02:44:05 [kernel.py:205] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'])
+(EngineCore pid=648) INFO 06-02 02:44:05 [vllm.py:1089] Cudagraph is disabled under eager mode
+(EngineCore pid=648) INFO 06-02 02:44:05 [compilation.py:303] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=547) INFO 06-02 02:44:06 [api_server.py:598] Supported tasks: ['generate']
+(APIServer pid=547) WARNING 06-02 02:44:08 [model.py:1449] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_p': 1.0}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=547) INFO 06-02 02:44:08 [api_server.py:602] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:37] Available routes are:
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /generative_scoring, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=547) INFO 06-02 02:44:08 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=547) INFO:     Started server process [547]
+(APIServer pid=547) INFO:     Waiting for application startup.
+(APIServer pid=547) INFO:     Application startup complete.
+(APIServer pid=547) WARNING:  Invalid HTTP request received.
+(APIServer pid=547) INFO:     172.16.3.116:42222 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=547) INFO:     172.17.0.3:41884 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=547) INFO:     172.17.0.3:41898 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=648) INFO 06-02 02:53:34 [ray_executor.py:557] RAY_CGRAPH_get_timeout is set to 300
+(EngineCore pid=648) INFO 06-02 02:53:34 [ray_executor.py:561] VLLM_USE_RAY_COMPILED_DAG_CHANNEL_TYPE = auto
+(EngineCore pid=648) INFO 06-02 02:53:34 [ray_executor.py:565] VLLM_USE_RAY_COMPILED_DAG_OVERLAP_COMM = False
+(EngineCore pid=648) INFO 06-02 02:53:34 [ray_executor.py:624] Using RayPPCommunicator (which wraps vLLM _PP GroupCoordinator) for Ray Compiled Graph communication.
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:53:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None` [repeated 2x across cluster]
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:43:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:53:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(APIServer pid=547) INFO 06-02 02:53:55 [loggers.py:271] Engine 000: Avg prompt throughput: 3.0 tokens/s, Avg generation throughput: 9.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=547) INFO 06-02 02:54:05 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 15.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=547) INFO 06-02 02:54:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 15.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=547) INFO:     172.17.0.3:43572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:54:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None` [repeated 2x across cluster]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:53:40  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:54:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(APIServer pid=547) INFO 06-02 02:54:25 [loggers.py:271] Engine 000: Avg prompt throughput: 70.4 tokens/s, Avg generation throughput: 6.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=547) INFO 06-02 02:54:35 [loggers.py:271] Engine 000: Avg prompt throughput: 24.4 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 20.7%
+(APIServer pid=547) INFO 06-02 02:54:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 7.6 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 20.7%
+(APIServer pid=547) INFO:     172.17.0.3:43560 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO:     172.17.0.3:35324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 02:54:55 [loggers.py:271] Engine 000: Avg prompt throughput: 76.4 tokens/s, Avg generation throughput: 7.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 12.8%
+(APIServer pid=547) INFO:     172.17.0.3:35332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 02:55:05 [loggers.py:271] Engine 000: Avg prompt throughput: 65.5 tokens/s, Avg generation throughput: 5.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 9.6%
+(APIServer pid=547) INFO 06-02 02:55:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 9.6%
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:55:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None` [repeated 2x across cluster]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:54:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(APIServer pid=547) INFO 06-02 02:55:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 2.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 9.6%
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 02:55:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(APIServer pid=547) INFO 06-02 02:55:35 [loggers.py:271] Engine 000: Avg prompt throughput: 41.5 tokens/s, Avg generation throughput: 3.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 21.5%
+(APIServer pid=547) INFO 06-02 02:55:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 21.5%
+(APIServer pid=547) INFO:     172.17.0.3:36282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 02:55:55 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 21.5%
+(APIServer pid=547) INFO 06-02 02:56:05 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 21.5%
+(APIServer pid=547) INFO:     172.17.0.3:51100 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=547) INFO:     172.17.0.3:45358 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=547) INFO:     172.17.0.3:49202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 02:57:35 [loggers.py:271] Engine 000: Avg prompt throughput: 21.2 tokens/s, Avg generation throughput: 0.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:57:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:57:55 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:58:05 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:58:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:58:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:58:35 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:58:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:58:55 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:59:05 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:59:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:59:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:59:35 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:59:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 02:59:55 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 03:00:05 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 03:00:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 03:00:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 03:00:35 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(APIServer pid=547) INFO 06-02 03:00:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 29.7%
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 03:00:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:133): TileLang begins to compile kernel `mhc_pre_big_fuse_tilelang` with `out_idx=None` [repeated 2x across cluster]
+(EngineCore pid=648) (RayWorkerWrapper pid=249, ip=169.254.43.4) 2026-06-02 02:55:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(APIServer pid=547) INFO 06-02 03:00:55 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 29.7%
+(EngineCore pid=648) (RayWorkerWrapper pid=849) 2026-06-02 03:00:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:141): TileLang completes to compile kernel `mhc_pre_big_fuse_tilelang`
+(APIServer pid=547) INFO 06-02 03:01:05 [loggers.py:271] Engine 000: Avg prompt throughput: 94.1 tokens/s, Avg generation throughput: 2.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 34.1%
+(APIServer pid=547) INFO 06-02 03:01:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 34.1%
+(APIServer pid=547) INFO:     172.17.0.3:48794 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 03:01:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 34.1%
+(APIServer pid=547) INFO 06-02 03:01:35 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 34.1%
+(APIServer pid=547) INFO:     172.17.0.3:52334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 03:02:25 [loggers.py:271] Engine 000: Avg prompt throughput: 22.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 44.2%
+(APIServer pid=547) INFO 06-02 03:02:35 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.2%
+(APIServer pid=547) INFO 06-02 03:02:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.2%
+(APIServer pid=547) INFO:     172.17.0.3:33192 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 03:04:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.9 tokens/s, Avg generation throughput: 4.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.2%
+(APIServer pid=547) INFO:     127.0.0.1:44516 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 03:04:35 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.2%
+(APIServer pid=547) INFO 06-02 03:04:45 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.2%
+(APIServer pid=547) INFO 06-02 03:13:05 [loggers.py:271] Engine 000: Avg prompt throughput: 1.7 tokens/s, Avg generation throughput: 6.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 44.1%
+(APIServer pid=547) INFO:     127.0.0.1:60500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 03:13:15 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 3.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.1%
+(APIServer pid=547) INFO 06-02 03:13:25 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.1%
+(APIServer pid=547) INFO:     127.0.0.1:48710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=547) INFO 06-02 03:13:45 [loggers.py:271] Engine 000: Avg prompt throughput: 1.7 tokens/s, Avg generation throughput: 7.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.0%
+(APIServer pid=547) INFO 06-02 03:13:55 [loggers.py:271] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.0%
+

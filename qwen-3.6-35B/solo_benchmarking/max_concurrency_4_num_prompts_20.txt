@@ -1,0 +1,52 @@
+root@gb10nv:~# VLLM_SPARK_EXTRA_DOCKER_ARGS="-v /GenAI:/workspace/GenAI" ./spark-vllm-docker/launch-cluster.sh exec vllm bench serve --max-concurrency 4 --num-prompts 20
+Loading configuration from .env file...
+Loaded .env variables: DOTENV_CLUSTER_NODES DOTENV_ETH_IF DOTENV_IB_IF DOTENV_LOCAL_IP
+Head Node: 169.254.9.53
+Worker Nodes: 169.254.43.4
+Container Name: vllm_node
+Image Name: vllm-node
+Action: exec
+Checking SSH connectivity to worker nodes...
+  SSH to 169.254.43.4: OK
+Warning: Container 'vllm_node' is already running on head node (169.254.9.53).
+Cluster containers are already running. Skipping launch.
+Executing command: vllm bench serve --max-concurrency 4 --num-prompts 20
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0xff41c0eff7e0>, trust_remote_code=False, seed=0, num_prompts=20, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=4, model=None, input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=False, save_detailed=False, append_result=False, metadata=None, result_dir=None, result_filename=None, ignore_eos=False, percentile_metrics=None, metric_percentiles='99', goodput=None, request_id_prefix='bench-ac73379d-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds=[25.0, 50.0], plot_dataset_stats=False)
+Model not specified, fetching first model from server...
+First model name: /workspace/GenAI/Qwen3.6-35B-A3B, first model id: /workspace/GenAI/Qwen3.6-35B-A3B
+INFO 06-02 05:38:08 [datasets.py:631] Sampling input_len from [1024, 1024] and output_len from [128, 128]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 4
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20/20 [00:45<00:00,  2.29s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     20
+Failed requests:                         0
+Maximum request concurrency:             4
+Benchmark duration (s):                  45.89
+Total input tokens:                      20480
+Total generated tokens:                  2560
+Request throughput (req/s):              0.44
+Output token throughput (tok/s):         55.78
+Peak output token throughput (tok/s):    84.00
+Peak concurrent requests:                8.00
+Total token throughput (tok/s):          502.02
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1163.36
+Median TTFT (ms):                        690.16
+P99 TTFT (ms):                           6730.93
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          63.00
+Median TPOT (ms):                        55.81
+P99 TPOT (ms):                           108.68
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           63.00
+Median ITL (ms):                         51.03
+P99 ITL (ms):                            315.52
+==================================================
+Cluster was already running when script started. Skipping cleanup.
